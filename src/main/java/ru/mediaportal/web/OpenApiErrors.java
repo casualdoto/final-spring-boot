@@ -21,7 +21,7 @@ public class OpenApiErrors {
             if (api.getComponents() == null) {
                 api.setComponents(new Components());
             }
-            ModelConverters.getInstance().read(ApiError.class).forEach(api.getComponents()::addSchemas);
+            ModelConverters.getInstance().readAll(ApiError.class).forEach(api.getComponents()::addSchemas);
 
             api.getPaths().forEach((path, item) -> item.readOperationsMap().forEach((method, operation) -> {
                 ApiResponses responses = operation.getResponses();

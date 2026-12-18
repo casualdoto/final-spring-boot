@@ -248,7 +248,9 @@ class MediaPortalIT {
                 .andExpect(jsonPath("$.paths['/api/articles'].post.responses['201']", notNullValue()))
                 .andExpect(jsonPath("$.paths['/api/podcasts/{id}'].delete.responses['204']", notNullValue()))
                 .andExpect(jsonPath("$.paths['/api/content/popular'].get.responses['503']", notNullValue()))
-                .andExpect(jsonPath("$.components.schemas.ApiError", notNullValue()));
+                .andExpect(jsonPath("$.components.schemas.ApiError.properties.violations.items['$ref']")
+                        .value("#/components/schemas/Violation"))
+                .andExpect(jsonPath("$.components.schemas.Violation.properties.field", notNullValue()));
     }
 
     private long create(String path, String body) throws Exception {
